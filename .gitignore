@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Simulation and tool outputs
+*.wdb
+*.vcd
+*.fst
+*.fsdb
+*.jou
+*.log
+*.str
+*.bit
+*.bin
+*.ltx
+*.dcp
+*.runs/
+*.cache/
+*.hw/
+*.sim/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
