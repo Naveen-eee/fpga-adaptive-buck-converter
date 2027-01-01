@@ -4,6 +4,8 @@
 
 The project is an FPGA–PC hardware-in-the-loop system. The PC executes the buck-converter plant model. The Spartan-7 FPGA executes the digital control and capacitor-health estimation logic. The PC and FPGA exchange sampled plant measurements and the control command over a communication link selected and validated during implementation.
 
+The finalized power-stage topology is a synchronous buck converter operated in forced continuous-conduction mode (CCM). Reverse inductor current is permitted; the plant and any later controller or power-stage model must not clamp inductor current to zero at light load or during transients. The initial PC plant remains an averaged CCM model.
+
 ## Functional data flow
 
 1. The PC plant model advances the converter state using the applied duty-cycle command.
@@ -31,7 +33,7 @@ The exact partition between FPGA PWM generation and PC-side actuation will be fi
 
 ## PC-side blocks
 
-- Buck-converter averaged or switched plant model (model fidelity to be selected)
+- Initial averaged CCM synchronous-buck plant model; a switched model may be added later if needed
 - Capacitor model including C and ESR
 - Load and input-voltage configuration
 - Measurement sampling and quantization
